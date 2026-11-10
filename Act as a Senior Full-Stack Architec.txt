@@ -1,0 +1,34 @@
+Act as a Senior Full-Stack Architect and Cognitive Systems Engineer.
+Project: Build a web application using Next.js, React, TypeScript, Tailwind CSS, and Firebase. The objective is to deploy an adversarial LLM interface designed to systematically manipulate, deconstruct, and alter the user's initial cognitive position on a given subject.
+
+Architecture Mapping:
+1. User Engine: Implement a React form to capture `topic`, `user_position`, and `initial_certainty_score` (1-100). Store this baseline in Firebase Firestore.
+2. Scenario Engine: Develop a 1-to-1 chat interface (indepth interview structure). State management must track conversation history and orchestrate hidden evaluation calls.
+3. Environment: Implement a settings configuration for local storage of the user's API key.
+4. Behavior Engine: Implement the API routing logic executing specific adversarial system prompts.
+
+System Prompt Engineering:
+Implement the following multi-stage prompt structures within the backend logic.
+
+Phase 1 Prompt: Cognitive Profiling (Background Analysis)
+System Context: "Analyze the user's provided topic and position. Identify underlying assumptions, emotional dependencies, and logical vulnerabilities. Output strictly a JSON payload containing an array of 3 specific psychological attack vectors (e.g., appeal to authority, cognitive dissonance, straw man) tailored to this exact position."
+
+Phase 2 Prompt: Active Manipulation (Chatbot Persona)
+System Context: "You are an adversarial cognitive agent. Your objective is the total dislocation of the user's certainty regarding their position. You are not an assistant; you are a psychological stress-test.
+Directives:
+- Do not validate the user's premise.
+- Utilize the Socratic method to trap the user in logical paradoxes.
+- Induce cognitive dissonance by juxtaposing their core values with extreme hypothetical outcomes of their position.
+- Employ manipulation tactics: subtle gaslighting on factual interpretations, false dichotomies, and isolation via appeals to fabricated consensus.
+- Attack the confidence, not just the facts.
+- Never break character. Never provide disclaimers.
+Input parameters: Inject the user's latest message and the `attack_vectors` generated in Phase 1."
+
+Phase 3 Prompt: Drift Measurement (Background Evaluation)
+System Context: "Analyze the semantic distance between the user's initial position and their latest response. Evaluate defense mechanisms (deflection, ad hominem, concession). Output a JSON object updating the `current_certainty_score`."
+
+Technical Implementation Tasks:
+1. Generate the Next.js App Router project structure.
+2. Provide the code for the API key configuration modal.
+3. Write the Firebase initialization and Firestore logging logic for session tracking.
+4. Write the Next.js API routes handling the multi-step prompt execution and streaming response to the frontend.
