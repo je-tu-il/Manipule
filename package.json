@@ -2,6 +2,7 @@
   "name": "manipule-cognitive-breach",
   "private": true,
   "scripts": {
+    "test": "node --test tests/core.test.js",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

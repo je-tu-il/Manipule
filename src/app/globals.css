@@ -77,3 +77,14 @@ body {
 .glow-rose {
   box-shadow: 0 0 25px -5px rgba(244, 63, 94, 0.25);
 }
+
+.scenario-workspace h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); letter-spacing: -.045em; text-wrap: balance; }
+.scenario-workspace .terminal-panel { min-width: 0; }
+.scenario-workspace :where(a, button, input, select, textarea):focus-visible { outline: 2px solid #9ed8f6; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .scenario-workspace { gap: 1rem; }
+  .scenario-workspace .terminal-panel { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scenario-workspace .animate-radar { animation: none; }
+}

@@ -536,7 +536,7 @@ export default function HomePage() {
   }, [scoreTrajectory]);
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
+    <main className="scenario-workspace mx-auto flex min-h-screen max-w-7xl flex-col gap-6 px-4 py-6 text-slate-100 sm:px-6 lg:px-8">
       {/* Tactical Top Bar */}
       <header className="terminal-panel rounded-2xl p-5 shadow-2xl transition-all">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -709,11 +709,12 @@ export default function HomePage() {
             )}
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300 uppercase tracking-wider" htmlFor="debate-topic">
                 Thématique du débat
               </label>
               <input
                 disabled={isSessionActive}
+                id="debate-topic"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="Ex. L'éthique du transhumanisme"
@@ -722,11 +723,12 @@ export default function HomePage() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300 uppercase tracking-wider" htmlFor="debate-position">
                 Votre Thèse / Position Initiale
               </label>
               <textarea
                 disabled={isSessionActive}
+                id="debate-position"
                 value={userPosition}
                 onChange={(e) => setUserPosition(e.target.value)}
                 rows={4}
@@ -737,7 +739,7 @@ export default function HomePage() {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider" htmlFor="initial-confidence">
                   Niveau d’Assurance Initial
                 </label>
                 <span className="font-mono text-sm font-bold text-cyan-400">
@@ -749,6 +751,7 @@ export default function HomePage() {
                 min={1}
                 max={100}
                 disabled={isSessionActive}
+                id="initial-confidence"
                 value={initialScore}
                 onChange={(e) => {
                   const val = Number(e.target.value);
@@ -1100,11 +1103,12 @@ export default function HomePage() {
             </p>
 
             <div className="mt-4">
-              <label className="mb-1 block text-xs font-semibold text-slate-300">
+              <label className="mb-1 block text-xs font-semibold text-slate-300" htmlFor="gemini-key">
                 Clé API Google Gemini (AI Studio)
               </label>
               <input
                 type="password"
+                id="gemini-key"
                 value={apiKeyInput}
                 onChange={(e) => setApiKeyInput(e.target.value)}
                 placeholder="Ex. AIzaSy..."
